@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 밤 동화책</title>
+<style>
+/*
+  세 가지 모습 후보:
+  1. 나무 수면등과 린넨 이불 위 종이 그림책
+  2. 밤하늘이 그대로 펼쳐진 자정 인디고 오디오 동화책 (선택)
+  3. 따뜻한 카세트 테이프 수면 플레이어
+
+  선택 이유: 불 끈 방에서 잠들기 전 부모님과 아이가 함께 듣는 공용 오디오 동화책이라
+  눈부심 없는 깊은 밤하늘 인디고(#0F152D)를 바닥으로 쓰고,
+  달빛 크림(#F7F1E1) 글씨와 달빛 골드(#F6CE73) 포인트만 얹어
+  5분 수면 동화 3편을 바로 틀고 읽어 줄 수 있게 만든다.
+*/
+:root {
+  --bg: #0f152d;
+  --bg-top: #1a234a;
+  --card: rgba(255, 250, 236, 0.065);
+  --card-strong: rgba(255, 250, 236, 0.11);
+  --line: rgba(246, 206, 115, 0.18);
+  --text: #f7f1e1;
+  --muted: rgba(247, 241, 225, 0.72);
+  --gold: #f6ce73;
+  --gold-ink: #1b1608;
+  --mint: #8ee0d0;
+  --radius: 22px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(640px 420px at 85% -4%, rgba(246, 206, 115, 0.18), transparent 62%),
+    radial-gradient(520px 380px at 10% 18%, rgba(99, 181, 255, 0.14), transparent 64%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 52%, #0a0e1f 100%);
+  padding: max(16px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff7dc;
+  opacity: 0.45;
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.9); }
+  50% { opacity: 0.85; transform: scale(1.18); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px 18px;
+}
+.hero-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.15;
+}
+.hero-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.moon-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(246, 206, 115, 0.1);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.moon-btn:active { transform: scale(0.96); background: rgba(246, 206, 115, 0.2); }
+
+.player-card {
+  background:
+    radial-gradient(360px 200px at 92% 6%, rgba(246, 206, 115, 0.14), transparent 70%),
+    rgba(22, 31, 66, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cover {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(99, 181, 255, 0.32), rgba(142, 224, 208, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cover.train {
+  background: linear-gradient(135deg, rgba(246, 206, 115, 0.32), rgba(255, 165, 120, 0.22));
+}
+.cover.dino {
+  background: linear-gradient(135deg, rgba(132, 225, 173, 0.32), rgba(246, 206, 115, 0.2));
+}
+.player-meta { min-width: 0; flex: 1; }
+.now-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 250, 236, 0.1);
+  color: var(--muted);
+}
+.badge.gold {
+  background: rgba(246, 206, 115, 0.18);
+  color: var(--gold);
+}
+.now-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.seek-wrap { margin-top: 18px; }
+.seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.seek::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(247, 241, 225, 0.18);
+}
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(246, 206, 115, 0.2);
+}
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: -2px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.ctrl-btn {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 236, 0.16);
+  background: rgba(255, 250, 236, 0.08);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctrl-btn:active { transform: scale(0.95); }
+.play-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gold);
+  color: var(--gold-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 28px rgba(246, 206, 115, 0.34);
+  cursor: pointer;
+}
+.play-btn:active { transform: scale(0.94); }
+
+.player-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 250, 236, 0.1);
+}
+.timer-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 236, 0.15);
+  background: rgba(255, 250, 236, 0.05);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.active {
+  background: rgba(246, 206, 115, 0.22);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.chip:active { transform: scale(0.96); }
+.timer-note {
+  width: 100%;
+  font-size: 12px;
+  color: var(--mint);
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0 14px;
+  background: rgba(255, 250, 236, 0.05);
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 250, 236, 0.08);
+}
+.tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--card-strong);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .story-grid { grid-template-columns: 1fr 1fr; }
+}
+.story-card {
+  text-align: left;
+  width: 100%;
+  border: 1px solid rgba(255, 250, 236, 0.12);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.story-card.playing {
+  border-color: var(--gold);
+  background: rgba(246, 206, 115, 0.09);
+}
+.story-card:active { transform: scale(0.985); }
+.story-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.story-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.28;
+}
+.story-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.story-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.heard-toggle {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 236, 0.16);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.heard-toggle.done {
+  border-color: rgba(142, 224, 208, 0.6);
+  background: rgba(142, 224, 208, 0.16);
+  color: var(--mint);
+}
+
+.reader-box {
+  background: rgba(255, 250, 236, 0.045);
+  border: 1px solid rgba(255, 250, 236, 0.1);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+}
+.reader-title {
+  margin: 0 0 16px;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold);
+}
+.reader-body {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(247, 241, 225, 0.93);
+  word-break: keep-all;
+}
+.reader-body p { margin: 0 0 14px; }
+.reader-body p:last-child { margin-bottom: 0; }
+
+.builder-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 14px 0 8px;
+}
+.field-label:first-child { margin-top: 0; }
+.name-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 250, 236, 0.22);
+  background: rgba(15, 21, 45, 0.7);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+}
+.name-input:focus { border-color: var(--gold); }
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.option-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 250, 236, 0.16);
+  background: rgba(255, 250, 236, 0.05);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.option-chip.active {
+  background: rgba(246, 206, 115, 0.22);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.summary-line {
+  margin: 16px 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 21, 45, 0.55);
+  font-size: 14px;
+  color: var(--muted);
+}
+.summary-line strong { color: var(--text); }
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(246, 206, 115, 0.28);
+}
+.cta-link:active { transform: scale(0.98); }
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 250, 236, 0.045);
+  font-size: 13px;
+  color: var(--muted);
+}
+.stats-bar strong { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+.dim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+.dim-overlay.show { display: flex; }
+.dim-title {
+  margin: 0;
+  font-family: "Jua", sans-serif;
+  font-size: 24px;
+  color: rgba(246, 206, 115, 0.36);
+  font-weight: 400;
+}
+.dim-sub {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(247, 241, 225, 0.24);
+}
+.wake-note {
+  width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title" id="heroTitle">우리 아이 밤 동화책</h1>
+      <p class="hero-sub">불 끄고 누워서 듣는 5분 수면 오디오 동화</p>
+    </div>
+    <button type="button" class="moon-btn" id="dimBtn" aria-label="화면 어둡게">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      수면 모드
+    </button>
+  </header>
+
+  <section class="player-card" aria-label="동화 오디오 플레이어">
+    <div class="player-top">
+      <div class="cover" id="coverIcon" aria-hidden="true"></div>
+      <div class="player-meta">
+        <div class="now-badges">
+          <span class="badge gold" id="nowDuration">6분 29초</span>
+          <span class="badge" id="nowTheme">밤바다 · 무지개 고래</span>
+        </div>
+        <h2 class="now-title" id="nowTitle">무지개 구름 고래와 반짝이는 밤바다</h2>
+      </div>
+    </div>
+
+    <div class="seek-wrap">
+      <input type="range" class="seek" id="seekBar" min="0" max="100" value="0" aria-label="재생 위치">
+      <div class="time-row">
+        <span id="curTime">0:00</span>
+        <span id="totTime">6:29</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="ctrl-btn" id="back10">-10초</button>
+      <button type="button" class="play-btn" id="playBtn" aria-label="재생">
+        <svg id="playSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <button type="button" class="ctrl-btn" id="fwd10">+10초</button>
+    </div>
+
+    <div class="player-tools">
+      <div class="timer-group" aria-label="성우 목소리 선택">
+        <button type="button" class="chip active" data-voice="female">여성 (차분)</button>
+        <button type="button" class="chip" data-voice="male">남성 (따뜻)</button>
+        <button type="button" class="chip" data-voice="bright">밝은 톤 (아이 느낌)</button>
+      </div>
+      <div class="timer-group" aria-label="수면 타이머">
+        <button type="button" class="chip active" data-timer="off">타이머 끔</button>
+        <button type="button" class="chip" data-timer="end">끝나면 정지</button>
+        <button type="button" class="chip" data-timer="5">5분</button>
+        <button type="button" class="chip" data-timer="10">10분</button>
+      </div>
+      <button type="button" class="chip" id="speedBtn">0.9x 느리게</button>
+      <div class="timer-note" id="timerNote"></div>
+      <div class="wake-note" id="wakeNote">재생 중 화면이 꺼지면 멈출 수 있어요 · 수면 모드로 어둡게 켜 두세요</div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <div class="stats-bar">
+    <span>담긴 동화 <strong id="totalCount">3편</strong></span>
+    <span>다 들은 동화 <strong id="heardCount">0편</strong></span>
+    <span>주인공 <strong id="heroChip">우리 아이</strong></span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="shelf" role="tab">동화 목록</button>
+    <button type="button" class="tab" data-tab="read" role="tab">읽어 주기</button>
+    <button type="button" class="tab" data-tab="new" role="tab">새 동화 만들기</button>
+  </nav>
+
+  <section class="panel active" id="panel-shelf">
+    <div class="story-grid" id="storyGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-read">
+    <article class="reader-box">
+      <h3 class="reader-title" id="readerTitle"></h3>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </section>
+
+  <section class="panel" id="panel-new">
+    <div class="builder-box">
+      <label class="field-label" for="childNameInput">우리 아이 이름 (비워 두면 공용 주인공)</label>
+      <input class="name-input" id="childNameInput" type="text" maxlength="12" placeholder="예: 하윤, 도윤, 별이">
+
+      <span class="field-label">오늘 밤 이야기 테마</span>
+      <div class="option-grid" id="themeOptions">
+        <button type="button" class="option-chip" data-theme="우주 로켓">우주 로켓</button>
+        <button type="button" class="option-chip" data-theme="공룡 숲">공룡 숲</button>
+        <button type="button" class="option-chip" data-theme="별빛 기차">별빛 기차</button>
+        <button type="button" class="option-chip" data-theme="바다 고래">바다 고래</button>
+        <button type="button" class="option-chip" data-theme="마법 성">마법 성</button>
+        <button type="button" class="option-chip" data-theme="로봇 친구">로봇 친구</button>
+      </div>
+
+      <span class="field-label">동화 길이</span>
+      <div class="option-grid" id="lengthOptions">
+        <button type="button" class="option-chip" data-len="3분">3분 (짧고 포근하게)</button>
+        <button type="button" class="option-chip" data-len="5분">5분 (푹 자는 모험)</button>
+        <button type="button" class="option-chip" data-len="7분">7분 (여유로운 밤)</button>
+      </div>
+
+      <div class="summary-line" id="orderSummary"></div>
+
+      <button type="button" class="cta-link" id="copyReqBtn" style="border:none;cursor:pointer;">동화 요청 문구 복사하기</button>
+      <p id="copyToast" style="margin:8px 0 0;font-size:13px;color:var(--mint);text-align:center;min-height:18px;"></p>
+    </div>
+  </section>
+</main>
+
+<div class="dim-overlay" id="dimOverlay" role="button" tabindex="0" aria-label="수면 모드 끄기">
+  <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(246,206,115,0.65)" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <p class="dim-title" id="dimTitle">잘 자요, 좋은 꿈 꿔</p>
+  <p class="dim-sub">화면을 한 번 터치하면 다시 밝아져요</p>
+</div>
+
+<script>
+(function () {
+  var STORIES = [
+    {
+      id: "rainbow-whale",
+      title: "무지개 구름 고래와 반짝이는 밤바다",
+      shortDesc: "별 조개와 아기 해마를 재워 주며 포근한 꿈나라로 떠나는 밤바다 여행",
+      theme: "밤바다 · 무지개 고래",
+      durationText: "6분 29초",
+      seconds: 389,
+      audio: {
+        female: { file: "01-rainbow-whale.mp3", seconds: 389, text: "6분 29초" },
+        male: { file: "01-rainbow-whale-male.mp3", seconds: 357, text: "5분 57초" },
+        bright: { file: "01-rainbow-whale-bright.mp3", seconds: 355, text: "5분 55초" }
+      },
+      kind: "whale",
+      paragraphs: [
+        "오늘도 조용하고 포근한 밤이 찾아왔어요. 창밖의 가로등이 하나둘 졸린 눈을 깜빡일 때쯤, 창문 너머로 동글동글하고 하얀 구름 하나가 둥실 떠올랐어요. 보들보들한 솜이불 같은 밤구름 친구였지요.",
+        "톡, 톡, 톡. 구름 친구가 창문을 작고 부드럽게 두드리며 소곤거렸어요. “안녕, 아직 잠이 안 오니? 오늘 밤에는 아주 특별한 손님이 기다리고 있어. 잠깐만 반짝이는 밤바다 구경하러 갈래?”",
+        "포근한 구름 위에 사뿐히 올라타자 밤바람이 시원하고 부드럽게 불어왔어요. 밤하늘을 조금 날아가니, 저 아래로 은빛 별이 가득 담긴 아주 커다란 밤바다가 펼쳐졌어요.",
+        "그때 밤바다 한가운데서 빨강, 주황, 노랑, 초록, 파랑, 보라빛으로 빛나는 따뜻한 물보라와 함께 산처럼 크고 순한 무지개 구름 고래가 떠올랐어요. 고래의 푹신한 등은 갓 말린 이불처럼 따뜻했고, 멀리서 작은 은빛 물고기 떼가 리본처럼 춤을 추며 지나갔지요.",
+        "첫 번째로 도착한 모래섬에서는 잠 못 이루는 아기 별 조개와 함께 천천히 숨을 쉬었어요. “하나, 둘, 후우.” 그러자 노란 별빛이 점점 은은해지며 조개들이 폭, 단잠에 빠졌답니다.",
+        "두 번째 산호 숲에서는 팔다리가 아직 움직이고 싶다는 아기 해마와 함께 몸 구석구석에 고맙다고 인사했어요. “열심히 헤엄쳐 준 꼬리야, 고마워. 이제 쉬어도 돼.” 아기 해마도 해초 이불 속으로 쏙 들어갔어요.",
+        "세 번째로 은빛 달님이 떠 있는 밤바다의 가장 깊은 품에 닿았어요. 달님이 하품을 쩍 하며 “이제는 네가 잠들 차례네” 하고 미소 지었지요. 무지개 고래가 창문 앞까지 데려다 주었고, 바깥의 별들도 하나씩 눈을 감았답니다. 잘 자요, 좋은 꿈 꿔."
+      ]
+    },
+    {
+      id: "starlight-train",
+      title: "구름 위 별빛 기차와 꿈나라 역",
+      shortDesc: "솜사탕 구름역과 은하수 소리 박물관을 지나 꿈나라 역에 닿는 밤기차",
+      theme: "밤하늘 · 별빛 기차",
+      durationText: "5분 15초",
+      seconds: 315,
+      audio: {
+        female: { file: "02-starlight-train.mp3", seconds: 315, text: "5분 15초" },
+        male: { file: "02-starlight-train-male.mp3", seconds: 290, text: "4분 50초" },
+        bright: { file: "02-starlight-train-bright.mp3", seconds: 307, text: "5분 07초" }
+      },
+      kind: "train",
+      paragraphs: [
+        "밤하늘이 짙은 남색 이불을 펼친 조용한 저녁, 멀리서 작고 따뜻한 종소리가 울려 퍼졌어요. 구름 위로 이어진 은빛 선로를 따라 반짝이는 별빛 기차가 창문 앞에 사뿐히 멈추어 섰지요.",
+        "기차 안은 갓 구운 빵처럼 따뜻했고, 벨벳 의자는 구름을 담아 만든 것처럼 푹신푹신했어요. 노란 꼬마 램프 아래에서 창밖을 보니, 덜컹덜컹 자장가 같은 바퀴 소리와 함께 별자리가 흘러갔답니다.",
+        "첫 번째 솜사탕 구름역에서는 분홍빛, 하늘빛 구름을 베개 삼아 아기 토끼들이 동그랗게 몸을 말고 잠이 들었어요. 기차 안에서 마신 따뜻한 우유 한 잔에 배 속도 마음도 호수처럼 잔잔해졌지요.",
+        "두 번째 은하수 역의 소리 박물관에서는 하루 종일 들었던 소리가 유리병에 예쁘게 담겨 있었어요. 별님 차장님이 병 뚜껑을 살짝 닫자, 시끄럽던 낮의 소리는 잠잠해지고 조용한 밤의 소리만 남았답니다.",
+        "세 번째 푹신한 이불 마을에는 커다란 달님이 노란 달빛 이불을 살포시 덮어 주었어요. 이윽고 마지막 꿈나라 역에 조용히 멈추어 섰을 때, 발끝부터 머리끝까지 포근한 온기가 스르르 퍼져 나갔어요. 잘 자요, 좋은 꿈 꿔."
+      ]
+    },
+    {
+      id: "dino-forest",
+      title: "잠꾸러기 아기 공룡과 반딧불이 숲",
+      shortDesc: "다람쥐·개구리·부엉이가 자는 숲속을 반딧불이와 걷는 따뜻한 자장가",
+      theme: "초록 숲 · 아기 공룡",
+      durationText: "5분 28초",
+      seconds: 328,
+      audio: {
+        female: { file: "03-dino-forest.mp3", seconds: 328, text: "5분 28초" },
+        male: { file: "03-dino-forest-male.mp3", seconds: 305, text: "5분 05초" },
+        bright: { file: "03-dino-forest-bright.mp3", seconds: 305, text: "5분 05초" }
+      },
+      kind: "dino",
+      paragraphs: [
+        "아주 멀고 오래된 숲속 언덕 아래, 오늘 하루 종일 뛰어논 아기 공룡이 살고 있었어요. 해가 졌는데도 아직 눈이 말똥말똥했던 아기 공룡 앞에 작은 반딧불이 친구가 노란 불빛을 반짝이며 찾아왔지요.",
+        "반딧불이의 오솔길을 따라 걸으니, 커다란 나무 둥지 아래 아기 다람쥐들이 도토리를 품에 안고 푹신한 꼬리를 이불 삼아 새근새근 자고 있었어요.",
+        "시냇가의 연잎 위에는 개구리가 조용히 눈을 감았고, 나무 위의 아기 부엉이도 부드러운 깃털을 부풀린 채 꾸벅꾸벅 졸고 있었지요. 바위 뒤 토끼 두 마리도 긴 귀를 접고 나란히 꿈을 꾸고 있었답니다.",
+        "숲속 친구들이 모두 편히 쉬는 모습을 보자 들뜬 마음이 잔잔하게 가라앉았고, 아기 공룡도 어느새 커다란 하품을 쩍 하고 말았어요.",
+        "반딧불이들은 따뜻한 이끼 둥지 둘레에 둥글게 모여 은은한 수면등처럼 빛나 주었어요. “열심히 뛰어 준 작은 발아, 고마워. 이제 푹 쉬렴.” 숲 전체가 달콤한 단잠에 빠져들었답니다. 잘 자요, 좋은 꿈 꿔."
+      ]
+    }
+  ];
+
+  var starsEl = document.getElementById("stars");
+  for (var i = 0; i < 42; i++) {
+    var st = document.createElement("span");
+    st.className = "star";
+    var sz = (i % 5 === 0) ? 3 : (i % 2 === 0 ? 2 : 1.5);
+    st.style.width = sz + "px";
+    st.style.height = sz + "px";
+    st.style.left = ((i * 23.7 + 7) % 98) + "%";
+    st.style.top = ((i * 17.3 + 5) % 92) + "%";
+    st.style.setProperty("--dur", (3 + (i % 5) * 0.8) + "s");
+    st.style.setProperty("--delay", ((i % 7) * 0.45) + "s");
+    starsEl.appendChild(st);
+  }
+
+  function svgWhale() {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<path d="M8 27c0-7 7-13 17-13 8 0 14 5 15 11 1 0 3-2 4-5 1 5-1 9-4 11-1 4-6 6-14 6-10 0-18-3-18-10z" fill="#8fd0ff"/>' +
+      '<circle cx="17" cy="24" r="2" fill="#142042"/>' +
+      '<path d="M22 14c0-4 3-6 5-6" stroke="#f6ce73" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="29" cy="7" r="2" fill="#ff9fd0"/>' +
+      '<circle cx="23" cy="9" r="1.6" fill="#8ee0d0"/>' +
+      '</svg>';
+  }
+  function svgTrain() {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<rect x="9" y="18" width="24" height="14" rx="4" fill="#f6ce73"/>' +
+      '<rect x="27" y="12" width="10" height="20" rx="3" fill="#ffe19e"/>' +
+      '<rect x="13" y="11" width="5" height="8" rx="1.5" fill="#d9a848"/>' +
+      '<circle cx="16" cy="34" r="4" fill="#1a234a" stroke="#f6ce73" stroke-width="2"/>' +
+      '<circle cx="31" cy="34" r="4" fill="#1a234a" stroke="#f6ce73" stroke-width="2"/>' +
+      '<circle cx="14" cy="7" r="2" fill="#fff7dc" opacity="0.8"/>' +
+      '<circle cx="19" cy="5" r="2.6" fill="#fff7dc" opacity="0.6"/>' +
+      '</svg>';
+  }
+  function svgDino() {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<path d="M12 31c0-9 5-16 14-16 4 0 8 2 10 5 3-1 5 1 5 4 0 3-3 5-6 5h-3v6h-5v-4h-6v4h-5v-4h-4z" fill="#8ee0b5"/>' +
+      '<circle cx="32" cy="21" r="1.8" fill="#142042"/>' +
+      '<circle cx="19" cy="14" r="2" fill="#f6ce73"/>' +
+      '<circle cx="25" cy="12" r="2" fill="#f6ce73"/>' +
+      '<circle cx="10" cy="19" r="1.6" fill="#fff7dc" opacity="0.9"/>' +
+      '<circle cx="13" cy="11" r="1.2" fill="#f6ce73" opacity="0.85"/>' +
+      '</svg>';
+  }
+
+  function lsGet(k, fallback) {
+    try {
+      var v = localStorage.getItem(k);
+      return v !== null ? v : fallback;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var audio = document.getElementById("audio");
+  var playBtn = document.getElementById("playBtn");
+  var playSvg = document.getElementById("playSvg");
+  var seekBar = document.getElementById("seekBar");
+  var curTime = document.getElementById("curTime");
+  var totTime = document.getElementById("totTime");
+  var coverIcon = document.getElementById("coverIcon");
+  var nowTitle = document.getElementById("nowTitle");
+  var nowDuration = document.getElementById("nowDuration");
+  var nowTheme = document.getElementById("nowTheme");
+  var timerNote = document.getElementById("timerNote");
+  var speedBtn = document.getElementById("speedBtn");
+
+  var activeId = sessionStorage.getItem("bs_active_story") || STORIES[0].id;
+  var activeVoice = lsGet("bs_voice", "female");
+  if (!{ female: 1, male: 1, bright: 1 }[activeVoice]) activeVoice = "female";
+  var sleepMode = "off";
+  var sleepTimeout = null;
+  var slowMode = false;
+
+  function voiceInfo(s) {
+    return s.audio[activeVoice] || s.audio.female;
+  }
+
+  function syncVoiceButtons() {
+    document.querySelectorAll("[data-voice]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-voice") === activeVoice);
+    });
+  }
+
+  function getStory(id) {
+    for (var i = 0; i < STORIES.length; i++) {
+      if (STORIES[i].id === id) return STORIES[i];
+    }
+    return STORIES[0];
+  }
+
+  function iconFor(kind) {
+    if (kind === "train") return svgTrain();
+    if (kind === "dino") return svgDino();
+    return svgWhale();
+  }
+
+  function setPlayIcon(isPlaying) {
+    if (isPlaying) {
+      playSvg.innerHTML = '<rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/>';
+      playBtn.setAttribute("aria-label", "일시정지");
+    } else {
+      playSvg.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+      playBtn.setAttribute("aria-label", "재생");
+    }
+  }
+
+  function loadStory(id, autoPlay) {
+    var s = getStory(id);
+    var v = voiceInfo(s);
+    activeId = s.id;
+    sessionStorage.setItem("bs_active_story", s.id);
+    audio.src = v.file;
+    audio.playbackRate = slowMode ? 0.9 : 1.0;
+    coverIcon.className = "cover " + s.kind;
+    coverIcon.innerHTML = iconFor(s.kind);
+    nowTitle.textContent = s.title;
+    nowDuration.textContent = v.text;
+    nowTheme.textContent = s.theme;
+    curTime.textContent = "0:00";
+    totTime.textContent = fmt(v.seconds);
+    seekBar.value = 0;
+
+    document.getElementById("readerTitle").textContent = s.title;
+    var rb = document.getElementById("readerBody");
+    rb.innerHTML = "";
+    s.paragraphs.forEach(function (p) {
+      var el = document.createElement("p");
+      el.textContent = p;
+      rb.appendChild(el);
+    });
+
+    renderShelf();
+    if (autoPlay) {
+      audio.play().catch(function () {});
+    } else {
+      setPlayIcon(false);
+    }
+  }
+
+  function renderShelf() {
+    var grid = document.getElementById("storyGrid");
+    grid.innerHTML = "";
+    var heardCount = 0;
+
+    STORIES.forEach(function (s) {
+      var heard = lsGet("bs_heard_" + s.id, "0") === "1";
+      if (heard) heardCount++;
+
+      var card = document.createElement("div");
+      card.className = "story-card" + (s.id === activeId ? " playing" : "");
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+
+      card.innerHTML =
+        '<div class="story-row">' +
+          '<h3 class="story-title"></h3>' +
+          '<span class="badge gold">' + s.durationText + '</span>' +
+        '</div>' +
+        '<p class="story-desc"></p>' +
+        '<div class="story-foot">' +
+          '<span class="badge">' + s.theme + '</span>' +
+          '<button type="button" class="heard-toggle' + (heard ? " done" : "") + '" data-heard="' + s.id + '">' +
+            (heard ? "다 들음 ✓" : "다 들었어요") +
+          '</button>' +
+        '</div>';
+
+      card.querySelector(".story-title").textContent = s.title;
+      card.querySelector(".story-desc").textContent = s.shortDesc;
+
+      card.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest(".heard-toggle")) return;
+        loadStory(s.id, true);
+      });
+
+      card.querySelector(".heard-toggle").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var next = lsGet("bs_heard_" + s.id, "0") === "1" ? "0" : "1";
+        lsSet("bs_heard_" + s.id, next);
+        renderShelf();
+      });
+
+      grid.appendChild(card);
+    });
+
+    document.getElementById("totalCount").textContent = STORIES.length + "편";
+    document.getElementById("heardCount").textContent = heardCount + "편";
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (audio.paused) {
+      audio.play().catch(function () {});
+    } else {
+      audio.pause();
+    }
+  });
+  var wakeNote = document.getElementById("wakeNote");
+  var wakeLock = null;
+
+  async function acquireWakeLock() {
+    if (!("wakeLock" in navigator) || !navigator.wakeLock) {
+      wakeNote.textContent = "자동 잠금 시 멈출 수 있어요 · 아이폰 설정 → 자동 잠금을 '안 함' 또는 5분으로 두고 수면 모드를 켜 주세요";
+      return;
+    }
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeNote.textContent = "재생 중 화면 켜짐 유지 ON · 수면 모드를 켜면 까맣게 어두워져요";
+      wakeLock.addEventListener("release", function () {
+        wakeLock = null;
+      });
+    } catch (e) {
+      wakeNote.textContent = "화면 자동 잠금을 막지 못했어요 · 아이폰 설정 → 자동 잠금을 5분/안 함으로 두고 수면 모드를 켜 주세요";
+    }
+  }
+  function releaseWakeLock() {
+    if (wakeLock) {
+      try { wakeLock.release(); } catch (e) {}
+      wakeLock = null;
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && !audio.paused) {
+      acquireWakeLock();
+    }
+  });
+
+  function updateMediaSession(s) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: s.title,
+        artist: "우리 아이 밤 동화책",
+        album: s.theme
+      });
+      navigator.mediaSession.setActionHandler("play", function () { audio.play().catch(function () {}); });
+      navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+      navigator.mediaSession.setActionHandler("seekbackward", function () { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+      navigator.mediaSession.setActionHandler("seekforward", function () { audio.currentTime = Math.min(audio.duration || s.seconds, audio.currentTime + 10); });
+    } catch (e) {}
+  }
+
+  audio.addEventListener("play", function () {
+    setPlayIcon(true);
+    acquireWakeLock();
+    updateMediaSession(getStory(activeId));
+  });
+  audio.addEventListener("pause", function () {
+    setPlayIcon(false);
+    releaseWakeLock();
+  });
+  audio.addEventListener("loadedmetadata", function () {
+    if (audio.duration && isFinite(audio.duration)) {
+      totTime.textContent = fmt(audio.duration);
+    }
+  });
+  audio.addEventListener("timeupdate", function () {
+    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getStory(activeId).seconds;
+    curTime.textContent = fmt(audio.currentTime);
+    if (dur > 0) seekBar.value = Math.min(100, (audio.currentTime / dur) * 100);
+  });
+  audio.addEventListener("ended", function () {
+    setPlayIcon(false);
+    releaseWakeLock();
+    lsSet("bs_heard_" + activeId, "1");
+    renderShelf();
+    if (sleepMode === "end") {
+      timerNote.textContent = "동화가 끝나서 조용히 멈췄어요. 잘 자요!";
+    }
+  });
+
+  seekBar.addEventListener("input", function () {
+    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getStory(activeId).seconds;
+    audio.currentTime = (Number(seekBar.value) / 100) * dur;
+  });
+  document.getElementById("back10").addEventListener("click", function () {
+    audio.currentTime = Math.max(0, audio.currentTime - 10);
+  });
+  document.getElementById("fwd10").addEventListener("click", function () {
+    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getStory(activeId).seconds;
+    audio.currentTime = Math.min(dur, audio.currentTime + 10);
+  });
+
+  speedBtn.addEventListener("click", function () {
+    slowMode = !slowMode;
+    audio.playbackRate = slowMode ? 0.9 : 1.0;
+    speedBtn.classList.toggle("active", slowMode);
+    speedBtn.textContent = slowMode ? "0.9x 느리게 켜짐" : "0.9x 느리게";
+  });
+
+  document.querySelectorAll("[data-voice]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var nextV = btn.getAttribute("data-voice");
+      if (nextV === activeVoice) return;
+      var wasPlaying = !audio.paused;
+      activeVoice = nextV;
+      lsSet("bs_voice", activeVoice);
+      syncVoiceButtons();
+      loadStory(activeId, wasPlaying);
+    });
+  });
+
+  document.querySelectorAll("[data-timer]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-timer]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      sleepMode = btn.getAttribute("data-timer");
+      if (sleepTimeout) { clearTimeout(sleepTimeout); sleepTimeout = null; }
+
+      if (sleepMode === "off") {
+        timerNote.textContent = "";
+      } else if (sleepMode === "end") {
+        timerNote.textContent = "이 동화가 끝나면 자동으로 멈춰요.";
+      } else {
+        var mins = parseInt(sleepMode, 10);
+        timerNote.textContent = mins + "분 뒤에 조용히 멈춰요.";
+        sleepTimeout = setTimeout(function () {
+          audio.pause();
+          timerNote.textContent = mins + "분이 지나서 조용히 멈췄어요. 잘 자요!";
+        }, mins * 60 * 1000);
+      }
+    });
+  });
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var name = tab.getAttribute("data-tab");
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t === tab); });
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
+      sessionStorage.setItem("bs_tab", name);
+    });
+  });
+
+  var dimOverlay = document.getElementById("dimOverlay");
+  document.getElementById("dimBtn").addEventListener("click", function () {
+    var cname = (lsGet("bs_child_name", "") || "").trim();
+    document.getElementById("dimTitle").textContent = cname ? ("잘 자요, " + cname) : "잘 자요, 좋은 꿈 꿔";
+    dimOverlay.classList.add("show");
+  });
+  dimOverlay.addEventListener("click", function () {
+    dimOverlay.classList.remove("show");
+  });
+
+  var childInput = document.getElementById("childNameInput");
+  childInput.value = lsGet("bs_child_name", "");
+
+  function syncBuilderUI() {
+    var nm = (lsGet("bs_child_name", "") || "").trim();
+    var th = lsGet("bs_next_theme", "우주 로켓");
+    var ln = lsGet("bs_next_len", "5분");
+
+    document.getElementById("heroTitle").textContent = nm ? (nm + "의 밤 동화책") : "우리 아이 밤 동화책";
+    document.getElementById("heroChip").textContent = nm || "우리 아이";
+    document.querySelectorAll("#themeOptions .option-chip").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-theme") === th);
+    });
+    document.querySelectorAll("#lengthOptions .option-chip").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-len") === ln);
+    });
+    document.getElementById("orderSummary").innerHTML =
+      "저장된 요청: <strong>" + (nm || "공용 주인공") + "</strong> · <strong>" + th + "</strong> · <strong>" + ln + "</strong> 수면 동화";
+  }
+
+  childInput.addEventListener("input", function () {
+    lsSet("bs_child_name", childInput.value.trim());
+    syncBuilderUI();
+  });
+  document.querySelectorAll("#themeOptions .option-chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lsSet("bs_next_theme", b.getAttribute("data-theme"));
+      syncBuilderUI();
+    });
+  });
+  document.querySelectorAll("#lengthOptions .option-chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lsSet("bs_next_len", b.getAttribute("data-len"));
+      syncBuilderUI();
+    });
+  });
+
+  var copyReqBtn = document.getElementById("copyReqBtn");
+  if (copyReqBtn) {
+    copyReqBtn.addEventListener("click", function () {
+      var nm = (lsGet("bs_child_name", "") || "").trim() || "우리 아이";
+      var th = lsGet("bs_next_theme", "우주 로켓");
+      var ln = lsGet("bs_next_len", "5분");
+      var txt = nm + " 주인공으로 " + th + " 테마 " + ln + "짜리 수면 동화(MP3 포함) 만들어 줘.";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          document.getElementById("copyToast").textContent = "복사했어요! 원하는 곳에 붙여 넣어 보세요.";
+        }).catch(function () {
+          document.getElementById("copyToast").textContent = txt;
+        });
+      } else {
+        document.getElementById("copyToast").textContent = txt;
+      }
+    });
+  }
+
+  syncVoiceButtons();
+  syncBuilderUI();
+  loadStory(activeId, false);
+  var prevTab = sessionStorage.getItem("bs_tab");
+  if (prevTab) {
+    var tabBtn = document.querySelector('.tab[data-tab="' + prevTab + '"]');
+    if (tabBtn) tabBtn.click();
+  }
+})();
+</script>
+</body>
+</html>
