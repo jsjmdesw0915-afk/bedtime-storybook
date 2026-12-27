@@ -149,6 +149,9 @@ body {
 .cover.dino {
   background: linear-gradient(135deg, rgba(132, 225, 173, 0.32), rgba(246, 206, 115, 0.2));
 }
+.cover.bakery {
+  background: linear-gradient(135deg, rgba(246, 206, 115, 0.36), rgba(255, 228, 196, 0.22));
+}
 .player-meta { min-width: 0; flex: 1; }
 .now-badges {
   display: flex;
@@ -663,6 +666,28 @@ body {
 (function () {
   var STORIES = [
     {
+      id: "cloud-bakery",
+      title: "구름 위의 따뜻한 별빛 빵집",
+      shortDesc: "겨울 밤 구름 위 빵집에서 아기 곰 보리와 구름 양 두리를 만나 나누는 포근한 우유 빵 한 입",
+      theme: "겨울 구름 빵집 · 포근한 우유 향기",
+      durationText: "6분 20초",
+      seconds: 380,
+      audio: {
+        female: { file: "04-cloud-bakery.mp3", seconds: 380, text: "6분 20초" },
+        male: { file: "04-cloud-bakery-male.mp3", seconds: 345, text: "5분 45초" },
+        bright: { file: "04-cloud-bakery-bright.mp3", seconds: 361, text: "6분 01초" }
+      },
+      kind: "bakery",
+      paragraphs: [
+        "겨울 밤, 잠이 오지 않던 우리 친구의 창문에 따뜻한 우유와 갓 구운 빵 냄새가 솔솔 흘러 들어왔어요. 창문을 여니 작은 하얀 구름 양 두리가 둥실 떠서는 구름 위 빵집으로 함께 가자고 했지요.",
+        "별들 사이 아늑한 빵집에는 앞치마를 두른 둥근 아기 곰 제빵사 보리가 기다리고 있었어요. 보리는 잠이 잘 오는 빵을 굽는 밤이라며 반죽을 살살 늘려 구름처럼 푹신한 모양을 만들었답니다.",
+        "화덕에서 노릇노릇한 별빛 우유 빵과 솜사탕처럼 부드러운 구름 솜빵, 달빛처럼 반짝이는 달빛 버터 롤이 차례로 나왔어요. 보리는 갓 구운 빵을 포근한 천에 싸서 잠 못 드는 아기 별들과 눈 토끼 가족에게 하나씩 나눠 주었지요.",
+        "우리 친구도 따뜻한 우유 빵을 한 입 베어 물고 우유 한 잔을 천천히 마셨어요. 입안에서 우유 향이 사르르 녹아내리고, 배 속까지 따뜻한 온기가 퍼지자 마음이 몽글몽글 풀리는 것 같았어요.",
+        "어느새 빵집의 노란 불빛이 하나둘 잦아들고, 화덕의 불빛도 별 램프도 부드럽게 눈을 감았어요. 두리는 우리 친구를 창문 앞까지 데려다주며, 네 몫의 빵은 마음속에 두고 가라고 속삭였답니다.",
+        "이불 속에 쏙 들어간 우리 친구는 코끝에 남은 달콤한 우유 냄새를 맡으며 하나, 둘, 셋, 길게 숨을 내쉬었어요. 손끝부터 발끝까지 포근한 온기가 스르르 퍼지며, 구름 위 빵집처럼 달콤한 잠에 빠져들었답니다. 잘 자요, 좋은 꿈 꿔."
+      ]
+    },
+    {
       id: "rainbow-whale",
       title: "무지개 구름 고래와 반짝이는 밤바다",
       shortDesc: "별 조개와 아기 해마를 재워 주며 포근한 꿈나라로 떠나는 밤바다 여행",
@@ -774,6 +799,18 @@ body {
       '</svg>';
   }
 
+  function svgBakery() {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<path d="M16 20c-2-1.5 2-2.5 0-4s2-2.5 0-4" stroke="#fff7dc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>' +
+      '<path d="M24 18c-2-1.5 2-2.5 0-4s2-2.5 0-4" stroke="#fff7dc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>' +
+      '<path d="M32 20c-2-1.5 2-2.5 0-4s2-2.5 0-4" stroke="#fff7dc" stroke-width="2" stroke-linecap="round" opacity="0.6"/>' +
+      '<path d="M39 4.5L40.2 7.3 43 8.5 40.2 9.7 39 12.5 37.8 9.7 35 8.5 37.8 7.3z" fill="#ffe19e"/>' +
+      '<path d="M8 30c0-6 7-10 16-10s16 4 16 10c0 3-4 5-16 5s-16-2-16-5z" fill="#f6ce73"/>' +
+      '<path d="M17 28l4-3M23 29l4-3M29 28l4-3" stroke="#c98a3c" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M12 33c3 1.5 7 2.2 12 2.2s9-0.7 12-2.2" stroke="#e0a850" stroke-width="2" stroke-linecap="round" opacity="0.8"/>' +
+      '</svg>';
+  }
+
   function lsGet(k, fallback) {
     try {
       var v = localStorage.getItem(k);
@@ -831,6 +868,7 @@ body {
   function iconFor(kind) {
     if (kind === "train") return svgTrain();
     if (kind === "dino") return svgDino();
+    if (kind === "bakery") return svgBakery();
     return svgWhale();
   }
 
