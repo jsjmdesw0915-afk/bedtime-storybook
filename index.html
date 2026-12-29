@@ -152,6 +152,9 @@ body {
 .cover.bakery {
   background: linear-gradient(135deg, rgba(246, 206, 115, 0.36), rgba(255, 228, 196, 0.22));
 }
+.cover.lighthouse {
+  background: linear-gradient(135deg, rgba(99, 181, 255, 0.34), rgba(246, 206, 115, 0.26));
+}
 .player-meta { min-width: 0; flex: 1; }
 .now-badges {
   display: flex;
@@ -666,6 +669,28 @@ body {
 (function () {
   var STORIES = [
     {
+      id: "starlight-lighthouse",
+      title: "별빛 등대의 작은 불빛",
+      shortDesc: "별빛 등대지기 부엉이 모모와 함께 나선 계단을 올라 바다와 별들을 재워 주는 겨울 밤 등대 이야기",
+      theme: "별빛 등대 · 작은 불빛",
+      durationText: "5분 27초",
+      seconds: 327,
+      audio: {
+        female: { file: "06-starlight-lighthouse.mp3", seconds: 327, text: "5분 27초" },
+        male: { file: "06-starlight-lighthouse-male.mp3", seconds: 275, text: "4분 35초" },
+        bright: { file: "06-starlight-lighthouse-bright.mp3", seconds: 284, text: "4분 44초" }
+      },
+      kind: "lighthouse",
+      paragraphs: [
+        "겨울 밤, 바다 냄새가 창문 틈으로 살랑살랑 스며든 잠 못 드는 밤이었어요. 이불을 끌어안고 별을 세던 우리 친구의 창문 앞에, 둥근 노란 불빛 하나가 빙글 바다 위를 쓸어 가더니 사뿐히 내려앉았어요.",
+        "창문을 살짝 열자 하얀 눈송이 사이로 작은 부엉이 별빛 등대지기 모모가 날개를 파닥이며 앉아 있었어요. 모모는 바다 끝 언덕의 별빛 등대를 매일 밤 밝히는 친구라며, 꼭대기의 가장 큰 불빛을 보여 주러 왔다고 했지요.",
+        "별빛 등대의 나선 계단을 한 칸, 두 칸 올라가자 따뜻한 등불 향기가 가득했어요. 첫 번째 창가에서 꼬박꼬박 졸던 아기 갈매기들에게 작은 등불을 걸어 주자, 하얀 깃털이 한결 더 포근해 보였답니다.",
+        "안개가 몽글몽글 낀 방에서는 길을 잃은 작은 종이배가 벽난로 앞에서 몸을 녹이고 있었어요. 모모가 둥근 등불을 놓아 주며 내일 아침 등대 불빛을 따라 가고 싶은 곳까지 데려다줄게 하고 속삭이자, 종이배는 돛을 이불처럼 접고 스르르 잠이 들었어요.",
+        "꼭대기에서 모모가 큰 별빛 등불을 켜자 바다 위로 노란 길이 길게 내려앉았어요. 파도가 살랑살랑 잠이 들고 별들도 눈꺼풀을 내려놓았지요. 모모는 우리 친구를 창문 앞까지 데려다주고, 손바닥만 한 별빛 등불을 침대 머리맡에 살며시 올려놓았어요.",
+        "이불 속에 쏙 들어간 우리 친구는 머리맡의 작은 불빛을 바라보며 하나, 둘, 셋, 길게 숨을 내쉬었어요. 별빛 등대가 지켜 주는 밤, 손끝부터 발끝까지 포근한 온기가 스르르 퍼지며 바다처럼 넓고 고요한 잠에 빠져들었답니다. 잘 자요, 좋은 꿈 꿔."
+      ]
+    },
+    {
       id: "snow-lantern",
       title: "눈꽃 마을의 작은 등불",
       shortDesc: "눈꽃 마을 등불지기 눈토끼 콩이와 함께 마을 곳곳에 포근한 등불을 밝히는 겨울 밤 산책",
@@ -846,6 +871,21 @@ body {
       '</svg>';
   }
 
+  function svgLighthouse() {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<path d="M24 3l-5 9h10z" fill="#ff9f8a"/>' +
+      '<rect x="19" y="12" width="10" height="7" rx="1.5" fill="#ffe19e"/>' +
+      '<circle cx="24" cy="15.5" r="2.4" fill="#fff7dc"/>' +
+      '<path d="M15 15.5L5 11M33 15.5L43 11" stroke="#f6ce73" stroke-width="2" stroke-linecap="round" opacity="0.75"/>' +
+      '<path d="M18 19h12l3 21H15z" fill="#fff7dc"/>' +
+      '<path d="M16.6 25h14.8l.7 5H15.9z" fill="#ff9f8a"/>' +
+      '<path d="M15.4 34h17.2l.4 6H15z" fill="#8fd0ff" opacity="0.7"/>' +
+      '<path d="M8 44c4-3 9-4 16-4s12 1 16 4z" fill="#8fd0ff" opacity="0.5"/>' +
+      '<circle cx="9" cy="7" r="1.6" fill="#fff7dc" opacity="0.85"/>' +
+      '<circle cx="39" cy="6" r="1.3" fill="#fff7dc" opacity="0.7"/>' +
+      '</svg>';
+  }
+
   function lsGet(k, fallback) {
     try {
       var v = localStorage.getItem(k);
@@ -905,6 +945,7 @@ body {
     if (kind === "dino") return svgDino();
     if (kind === "bakery") return svgBakery();
     if (kind === "lantern") return svgLantern();
+    if (kind === "lighthouse") return svgLighthouse();
     return svgWhale();
   }
 
